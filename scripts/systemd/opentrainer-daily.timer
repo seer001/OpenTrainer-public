@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenTrainer daily sync at 05:30
+Documentation=https://github.com/seer001/OpenTrainer-public
+
+[Timer]
+OnCalendar=*-*-* 05:30:00
+# A laptop that was asleep at 05:30 still catches up on wake, which is the
+# launchd RunAtLoad behaviour this mirrors.
+Persistent=true
+# Avoid every install hitting Garmin at exactly the same second.
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

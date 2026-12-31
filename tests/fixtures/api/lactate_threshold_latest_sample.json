@@ -1,0 +1,15 @@
+{
+  "_fixture": "Synthetic Garmin-shaped lactate-threshold payload; contains no personal or production data.",
+  "speed_and_heart_rate": {
+    "calendarDate": "2030-01-15T06:00:00.0",
+    "speed": 0.4,
+    "heartRate": 170,
+    "heartRateCycling": 160
+  },
+  "power": {
+    "calendarDate": "2030-01-15T06:00:00.0",
+    "sport": "RUNNING",
+    "functionalThresholdPower": 300,
+    "isStale": false
+  }
+}

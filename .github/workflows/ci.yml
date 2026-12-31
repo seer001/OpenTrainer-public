@@ -1,0 +1,233 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+
+# A second push to the same ref supersedes the first run. Tags are exempt: a
+# release gate has no successor to defer to.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Public history gate
+        run: python scripts/check_public_history.py --ref HEAD
+      - name: Repository privacy gate
+        run: python scripts/check_repo_privacy.py --history HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install uv
+        run: python -m pip install "uv==0.10.11"
+      - name: Install locked development environment
+        run: uv sync --locked --extra dev
+      - name: Install locked web environment
+        run: npm ci --prefix web
+      - name: Production dependency security gate
+        run: |
+          uv run python scripts/audit_python_dependencies.py
+          npm run audit:security --prefix web
+      - name: Web lint, typecheck, and timezone unit tests
+        run: |
+          npm run lint --prefix web
+          npm run typecheck --prefix web
+          npm run test:coverage --prefix web
+          TZ=UTC npm run test --prefix web
+          TZ=Asia/Taipei npm run test --prefix web
+          npm run check:openapi --prefix web
+      - name: Web responsive E2E
+        run: |
+          npm exec --prefix web -- playwright install --with-deps chromium
+          npm run test:e2e --prefix web
+      - name: Ruff
+        run: uv run ruff check src tests scripts
+      - name: Mypy
+        run: uv run python scripts/check_types.py
+      - name: Documentation and release metadata
+        run: |
+          uv run python scripts/check_docs.py
+      - name: Test
+        run: >-
+          uv run pytest --cov=src/opentrainer
+          --cov-report=term-missing --cov-report=json:coverage.json
+      - name: Changed-module coverage
+        env:
+          COVERAGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # A zero before-SHA means this ref was just created. With no explicit
+          # base the checker uses HEAD's first parent, or treats a parentless
+          # root as the repository-wide coverage baseline. Any non-zero base is
+          # exact and must resolve; the checker fails closed if it is missing.
+          coverage_args=()
+          if [ -n "$COVERAGE_BASE" ] \
+            && [ "$COVERAGE_BASE" != "0000000000000000000000000000000000000000" ]; then
+            coverage_args=(--base "$COVERAGE_BASE")
+          fi
+          uv run python scripts/check_changed_coverage.py "${coverage_args[@]}"
+      - name: Workspace whitespace and staging gates
+        run: |
+          git diff --check
+          if git grep -n -I -E '[[:blank:]]$' -- .; then
+            echo "trailing whitespace found in the full tracked tree"
+            exit 1
+          fi
+          git diff --cached --quiet
+      - name: Build, reproduce, install, and smoke the committed release
+        run: >-
+          uv run --no-project --python 3.12 python scripts/build_release.py
+          --ref "$GITHUB_SHA"
+          --out-dir dist
+          --reproducibility-check
+
+  windows-platform-gate:
+    # Windows has never been exercised. This job exists to find out what
+    # actually breaks there rather than to assert that nothing does; the
+    # supported-platform table in the README follows what this job reports.
+    #
+    # Pull requests, the nightly schedule, manual dispatches and tags run the
+    # platform matrix without duplicating it on every intermediate push.
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.ref, 'refs/tags/')
+    name: Windows platform gate
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: python -m pip install "uv==0.10.11"
+      - name: Install locked development environment
+        run: uv sync --locked --extra dev
+      - name: Import the package
+        # A single import is the first thing to prove: fcntl used to be a
+        # module-level dependency, which made the whole package unimportable.
+        run: uv run python -c "import opentrainer.cli; print(opentrainer.cli.app)"
+      - name: Test
+        run: uv run pytest -q
+      - name: Parse the scheduling script
+        # PowerShell cannot be parsed anywhere else in this project, so a typo
+        # here would only ever be found by a Windows user running it.
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "scripts/windows/Install-OpenTrainer.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { Write-Error $_.Message }; exit 1 }
+          Write-Host "Install-OpenTrainer.ps1 parses cleanly"
+      - name: Registering the tasks is a dry run away from working
+        # Registering real scheduled tasks on a throwaway runner proves the
+        # cmdlet arguments are valid without needing a Garmin account.
+        shell: pwsh
+        run: |
+          $action = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c echo test"
+          $trigger = New-ScheduledTaskTrigger -Daily -At 5:30am
+          $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries `
+            -DontStopIfGoingOnBatteries -StartWhenAvailable `
+            -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+          Register-ScheduledTask -TaskName "OpenTrainer CI Probe" -Action $action `
+            -Trigger $trigger -Settings $settings -Force | Out-Null
+          Unregister-ScheduledTask -TaskName "OpenTrainer CI Probe" -Confirm:$false
+          Write-Host "scheduled-task arguments accepted by Task Scheduler"
+
+  macos-platform-gate:
+    # The installer, launchd jobs and Keychain paths are macOS-only, so their
+    # tests skip on the Linux job above. Without this they would never run
+    # anywhere, and "supported on macOS" would be an untested claim.
+    #
+    # Same schedule as the Windows gate.
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.ref, 'refs/tags/')
+    name: macOS platform gate
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: python -m pip install "uv==0.10.11"
+      - name: Install locked development environment
+        run: uv sync --locked --extra dev
+      - name: Platform-specific tests
+        run: >-
+          uv run pytest
+          tests/test_scripts/test_install.py
+          tests/test_doctor.py
+          tests/test_auth.py
+          -q
+      - name: Shell scripts parse
+        run: |
+          for script in scripts/*.sh; do bash -n "$script"; done
+          echo "shell scripts parse cleanly"
+
+  browser-release-matrix:
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.ref, 'refs/tags/')
+    name: Browser release gate (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      PLAYWRIGHT_ALL_BROWSERS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install uv
+        run: python -m pip install "uv==0.10.11"
+      - name: Install locked application environments
+        run: |
+          uv sync --locked --extra dev
+          npm ci --prefix web
+      - name: Install selected browser engine
+        run: npm exec --prefix web -- playwright install --with-deps "${{ matrix.browser }}"
+      - name: Run seeded E2E, axe, and visual-contract gates
+        run: npm run test:e2e --prefix web -- --project="${{ matrix.browser }}"
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ matrix.browser }}-evidence
+          path: |
+            web/test-results
+            web/playwright-report
+          if-no-files-found: ignore
+          retention-days: 14

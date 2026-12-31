@@ -1,0 +1,42 @@
+# Copy to config.toml and edit.
+# config.toml is gitignored.
+
+[paths]
+# All paths resolved relative to this file unless absolute.
+#
+# Windows: use forward slashes (C:/Users/you/opentrainer) or single quotes
+# ('C:\Users\you\opentrainer'). Backslashes inside double quotes are TOML
+# escape sequences, so "C:\Users\..." fails to parse.
+data_dir = "data"
+db_path = "data/tracker.db"
+raw_dir = "data/raw"
+log_dir = "data/logs"
+# Optional. Set this when paired backups live outside data_dir. Health and
+# `doctor --launchd` use the same location. Prefer this persistent value for
+# launchd; OPENTRAINER_BACKUP_DIR takes precedence only in processes that
+# inherit that environment variable.
+# backup_dir = "/Users/you/Backups/opentrainer"
+
+[garmin]
+# Email is non-secret; password stored in macOS Keychain via `opentrainer init`.
+email = "your-email@example.com"
+
+[sync]
+# Initial backfill cutoff (no earlier data fetched). ISO date.
+backfill_since = "2020-01-01"
+# Daily sync overlap window in days (re-fetch last N days to catch revisions).
+daily_overlap_days = 3
+
+[fit]
+# Possible mount points (first existing one used).
+# Add another path if your watch mounts under a different volume name.
+mount_candidates = ["/Volumes/GARMIN"]
+
+[athlete]
+# Optional — used by the analytics dashboard for HR-based metrics (TRIMP, zones).
+# Omit any field to auto-derive it from your data.
+# max_hr = 190          # else: observed max across activities, or 220-age
+# gender = "male"       # "male" | "female" — selects TRIMP k/b coefficients
+# birth_year = 1990     # optional; only used for max_hr fallback
+# resting_hr = 48       # fallback when a day's daily_wellness has no resting HR
+# hr_zones = [120, 145, 160, 175, 190]   # optional zone upper bounds

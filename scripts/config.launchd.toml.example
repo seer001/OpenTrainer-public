@@ -1,0 +1,24 @@
+# launchd-safe installation config. Edit the Garmin email before `init`.
+
+[paths]
+data_dir = "__DATA_DIR__"
+db_path = "__DB_PATH__"
+raw_dir = "__RAW_DIR__"
+log_dir = "__LOG_DIR__"
+backup_dir = "__BACKUP_DIR__"
+
+[garmin]
+email = "your-email@example.com"
+
+[sync]
+backfill_since = "2020-01-01"
+daily_overlap_days = 3
+
+[fit]
+mount_candidates = ["/Volumes/GARMIN"]
+
+[athlete]
+# max_hr = 190
+# gender = "male"
+# birth_year = 1990
+# resting_hr = 48

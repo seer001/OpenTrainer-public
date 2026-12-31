@@ -1,0 +1,11 @@
+[Unit]
+Description=OpenTrainer weekly backup on Sunday 06:30
+Documentation=https://github.com/seer001/OpenTrainer-public
+
+[Timer]
+OnCalendar=Sun *-*-* 06:30:00
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

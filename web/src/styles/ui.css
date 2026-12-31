@@ -1,0 +1,167 @@
+.ui-button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+.ui-button:hover { transform: translateY(-1px); }
+.ui-button-primary { color: var(--primary-contrast); background: var(--primary); box-shadow: 0 2px 10px var(--primary-glow); }
+.ui-button-primary:hover { filter: brightness(1.06); }
+.ui-button-secondary { color: var(--text); border-color: var(--border); background: var(--surface); }
+.ui-button-secondary:hover { background: var(--surface-raised); border-color: var(--border); }
+.ui-button-ghost { color: var(--primary); background: transparent; }
+.ui-button-ghost:hover { background: var(--surface-raised); }
+.ui-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--caution); outline-offset: 3px; }
+.ui-card { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); padding: var(--space-5); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.ui-label { color: var(--text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.ui-detail { display: block; color: var(--text-muted); font-size: 0.88rem; line-height: 1.45; }
+.ui-metric {
+  display: flex;
+  min-height: 116px;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.ui-metric:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: var(--shadow-elevation);
+}
+.ui-metric-value {
+  color: var(--text);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.ui-metric-positive { border-left: 4px solid var(--positive); }
+.ui-metric-positive .ui-metric-value { color: var(--positive); }
+.ui-metric-caution { border-left: 4px solid var(--caution); }
+.ui-metric-caution .ui-metric-value { color: var(--caution); }
+.ui-metric-danger { border-left: 4px solid var(--danger); }
+.ui-metric-danger .ui-metric-value { color: var(--danger); }
+.ui-status { display: flex; align-items: flex-start; gap: var(--space-3); color: var(--text); }
+.ui-status-icon, .ui-state-icon { display: inline-grid; flex: 0 0 auto; width: 28px; height: 28px; place-items: center; border-radius: 50%; font-weight: 900; }
+.ui-status-positive .ui-status-icon { color: var(--bg); background: var(--positive); }
+.ui-status-caution .ui-status-icon { color: var(--bg); background: var(--caution); }
+.ui-status-danger .ui-status-icon { color: var(--bg); background: var(--danger); }
+.ui-status-unknown .ui-status-icon { color: var(--bg); background: var(--unknown); }
+.ui-state { display: grid; justify-items: start; gap: var(--space-2); border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-6); }
+.ui-state h3, .ui-state p { margin: 0; }
+.ui-state p { color: var(--text-muted); }
+.ui-state-icon { color: var(--primary-contrast); background: var(--primary); }
+.ui-state-error .ui-state-icon { color: var(--bg); background: var(--danger); }
+/* The reason list is the point of an insufficient-data panel, so it reads at
+   full strength; the remedy below it is guidance and stays muted. */
+.ui-state p.ui-state-reasons { color: var(--text); }
+.ui-state p.ui-state-remedy { max-width: 60ch; font-size: 0.9rem; line-height: 1.45; }
+.analysis-maintenance { display: grid; gap: var(--space-4); margin-block: var(--space-4); border-color: var(--caution); }
+.analysis-maintenance code { overflow-x: auto; border-radius: var(--radius-sm); background: var(--surface-raised); padding: var(--space-3); color: var(--text); }
+.analysis-dry-run-report { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.analysis-dry-run-report strong, .analysis-dry-run-report p { flex-basis: 100%; margin: 0; }
+.analysis-dry-run-report p { color: var(--text-muted); }
+.ui-skeleton { display: inline-block; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-raised), var(--border), var(--surface-raised)); background-size: 200% 100%; animation: ui-skeleton-shimmer 1.4s ease-in-out infinite; }
+@keyframes ui-skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+/* min-width is a no-op for a block child but matters the moment this wrapper
+   sits in a grid or flex parent, where `min-width: auto` would let the table's
+   content push it past the viewport instead of scrolling inside it. */
+.ui-table-scroll { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.ui-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.ui-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ui-table th, .ui-table td { min-height: 44px; border-bottom: 1px solid var(--border); padding: var(--space-3) var(--space-4); text-align: left; white-space: nowrap; }
+.ui-table th { color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.ui-table tr:last-child td { border-bottom: 0; }
+.ui-confirm-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  padding: var(--space-4);
+}
+.ui-confirm-dialog {
+  width: min(100%, 480px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+}
+.ui-confirm-dialog h2 { margin-top: 0; }
+.ui-confirm-dialog p { color: var(--text-muted); line-height: 1.6; }
+.ui-confirm-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+@media (prefers-reduced-motion: reduce) { .ui-button, .ui-skeleton { transition: none; animation: none; } }
+
+/* Screen-reader-only text. Kept here rather than duplicated per feature so a
+   new call site does not invent its own variant. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The "?" beside a metric label, linking to its glossary entry.
+   24px square meets WCAG 2.5.8 target size; it is deliberately not the 44px
+   used for primary controls, because it sits inline in a small uppercase
+   label and the glossary stays reachable from the navigation regardless. */
+.ui-term-link {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.ui-term-link:hover, .ui-term-link:focus-visible {
+  border-color: var(--primary);
+  background: var(--surface-raised);
+  color: var(--primary);
+}
+
+/* Where a value sits against the athlete's own history, or its interpretation
+   band. Sits between the number and the provenance detail. */
+.ui-metric-context {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-raised);
+  width: fit-content;
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.ui-badge-positive { color: var(--positive); border-color: color-mix(in srgb, var(--positive) 30%, transparent); background: color-mix(in srgb, var(--positive) 12%, var(--surface)); }
+.ui-badge-caution { color: var(--caution); border-color: color-mix(in srgb, var(--caution) 30%, transparent); background: color-mix(in srgb, var(--caution) 12%, var(--surface)); }
+.ui-badge-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); background: color-mix(in srgb, var(--danger) 12%, var(--surface)); }
+.ui-badge-primary { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 30%, transparent); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+

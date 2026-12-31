@@ -1,0 +1,48 @@
+{
+  "max_hr": 190.0,
+  "rest_hr_by_date": {
+    "2026-06-01": 50.0,
+    "2026-06-02": 51.0,
+    "2026-06-03": 50.0,
+    "2026-06-04": 52.0
+  },
+  "activities": [
+    {
+      "name": "steady_run",
+      "activity_id": 1,
+      "local_date": "2026-06-01",
+      "sport": "running",
+      "distance_m": 10000.0,
+      "duration_s": 2700.0,
+      "avg_hr": 160.0
+    },
+    {
+      "name": "interval_run",
+      "activity_id": 2,
+      "local_date": "2026-06-02",
+      "sport": "running",
+      "distance_m": 12000.0,
+      "duration_s": 3600.0,
+      "avg_hr": 170.0
+    },
+    {
+      "name": "trail_run",
+      "activity_id": 3,
+      "local_date": "2026-06-03",
+      "sport": "trail_running",
+      "distance_m": 8000.0,
+      "duration_s": 3600.0,
+      "avg_hr": 160.0,
+      "grade_adjusted_pace_s_per_km": 270.0
+    },
+    {
+      "name": "ride",
+      "activity_id": 4,
+      "local_date": "2026-06-04",
+      "sport": "cycling",
+      "distance_m": 30000.0,
+      "duration_s": 3600.0,
+      "avg_hr": 140.0
+    }
+  ]
+}

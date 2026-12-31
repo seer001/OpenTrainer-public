@@ -1,0 +1,195 @@
+/* Reference reading, not a dashboard: prose measure matters more than density.
+   Everything here is text, so the only real layout risk is a long English
+   abbreviation or a formula forcing the page wider than the viewport. Prose
+   wraps, and the one element that cannot wrap — inline code — scrolls itself
+   rather than stretching its grid track. */
+
+.glossary-page .glossary-lede { max-width: 62ch; color: var(--text-muted); }
+
+.glossary-articles {
+  display: grid;
+  gap: var(--space-6);
+  margin-block-start: var(--space-4);
+}
+
+.glossary-article > h3 {
+  margin-block: 0 var(--space-2);
+}
+
+.glossary-article > p {
+  max-width: 68ch;
+  margin-block: 0 var(--space-3);
+  line-height: 1.75;
+}
+
+.glossary-see-also {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.glossary-see-also a {
+  color: var(--primary);
+}
+
+.glossary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-block: var(--space-4);
+}
+
+.glossary-search {
+  display: grid;
+  gap: var(--space-2);
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.glossary-search > span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.glossary-search input {
+  width: 100%;
+  min-width: 0;
+}
+
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.glossary-filters legend {
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.glossary-filters label {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  white-space: nowrap;
+}
+
+.glossary-count {
+  margin-block: 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.glossary-group + .glossary-group {
+  margin-block-start: var(--space-6);
+}
+
+.glossary-group-heading {
+  margin-block: 0 var(--space-3);
+  border-block-end: 1px solid var(--border);
+  padding-block-end: var(--space-2);
+}
+
+.glossary-entries {
+  display: grid;
+  gap: var(--space-4);
+  /* auto-fit keeps one readable column on a phone and two on a wide screen
+     without a breakpoint; minmax(0, …) stops a long term from widening the
+     track past the viewport. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+
+.glossary-entry {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-4);
+}
+
+.glossary-entry > h4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin-block: 0 var(--space-2);
+}
+
+.glossary-aka {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.glossary-summary {
+  margin-block: 0 var(--space-3);
+  line-height: 1.7;
+}
+
+.glossary-note {
+  margin-block: 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.glossary-note > strong {
+  color: var(--text);
+}
+
+.glossary-note code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: bottom;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  padding-inline: 0.35em;
+}
+
+.glossary-caveat {
+  border-inline-start: 2px solid var(--caution);
+  padding-inline-start: var(--space-3);
+}
+
+/* :target lands here from a see-also link; a moment of emphasis makes it
+   obvious which of two dozen cards was jumped to. */
+.glossary-entry:target {
+  border-color: var(--primary);
+  scroll-margin-block-start: var(--space-6);
+}
+
+/* An entry arrived at from a metric's "?" link. The ring fades on its own so
+   the page does not stay permanently highlighted, but it lasts long enough to
+   answer "which one of these did I click?" after the scroll settles. */
+.glossary-entry-focused {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  animation: glossary-arrive 2.4s ease-out forwards;
+}
+.glossary-entry-focused:focus-visible { outline: 2px solid var(--primary); }
+@keyframes glossary-arrive {
+  0%, 55% { outline-color: var(--primary); }
+  100% { outline-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glossary-entry-focused { animation: none; }
+}
+
+/* The shell's top bar is sticky, so an anchored entry would otherwise land
+   underneath it — scrolled to, but not visible. Generous enough for the taller
+   two-row bar that phone widths use. */
+.glossary-entry, .glossary-article { scroll-margin-top: 140px; }

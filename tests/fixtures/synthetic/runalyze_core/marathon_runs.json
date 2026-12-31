@@ -1,0 +1,11 @@
+{
+  "today": "2026-06-30",
+  "weeks": 4,
+  "runs": [
+    {"local_date": "2026-06-02", "distance_m": 8000.0},
+    {"local_date": "2026-06-08", "distance_m": 10000.0},
+    {"local_date": "2026-06-15", "distance_m": 12000.0},
+    {"local_date": "2026-06-22", "distance_m": 14000.0},
+    {"local_date": "2026-06-28", "distance_m": 16000.0}
+  ]
+}

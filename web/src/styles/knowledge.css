@@ -1,0 +1,75 @@
+/* Sports-science knowledge base. Reuses .detail-tabs / .detail-grid / Card so the
+   page inherits the existing tab, grid and surface treatments rather than
+   growing a parallel set. */
+
+.page-lede { max-width: 62ch; color: var(--text-muted); margin: 0; }
+
+.kb-note { color: var(--text-muted); }
+
+.kb-stats { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-4); }
+
+.kb-bars { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.kb-bars li { display: grid; grid-template-columns: 9rem 1fr 2.5rem; align-items: center; gap: var(--space-3); }
+.kb-bar { height: 8px; overflow: hidden; border-radius: 99px; background: var(--surface-raised); }
+.kb-bar i { display: block; height: 100%; background: var(--primary); }
+.kb-count { color: var(--text-muted); text-align: right; }
+
+.kb-entries { display: grid; gap: var(--space-4); }
+.kb-entry { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); background: var(--surface-raised); }
+.kb-entry-head h3 { margin: 0 0 var(--space-2); font-size: 1rem; line-height: 1.5; }
+.kb-entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
+.kb-design, .kb-year { color: var(--text-muted); font-size: 0.85rem; }
+
+/* Colour carries the grade, but the label always spells it out — a badge that
+   only differs by hue is unreadable to a third of the reasons people fail axe. */
+.kb-strength { border-radius: 99px; padding: 2px var(--space-3); font-size: 0.8rem; font-weight: 700; color: var(--primary-contrast); }
+.kb-strength-strong { background: var(--positive); }
+.kb-strength-moderate { background: var(--primary); }
+.kb-strength-limited { background: var(--caution); }
+.kb-strength-emerging { background: var(--unknown); }
+.kb-strength-none { background: var(--border); color: var(--text); }
+
+.kb-fields { display: grid; grid-template-columns: 6rem 1fr; gap: var(--space-2) var(--space-3); margin: 0 0 var(--space-3); }
+.kb-fields dt { color: var(--text-muted); font-weight: 700; }
+.kb-fields dd { margin: 0; }
+.kb-caveat-term { color: var(--caution); }
+.kb-caveat { color: var(--caution); }
+.kb-held { color: var(--text-muted); font-style: italic; }
+.kb-informs { margin: 0; padding-left: var(--space-4); }
+.kb-informs code { font-size: 0.85rem; }
+
+.kb-entry-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.kb-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.kb-tag { border: 1px solid var(--border); border-radius: 99px; padding: 2px var(--space-3); color: var(--text-muted); font-size: 0.8rem; }
+.kb-tag-sport { border-style: dashed; }
+.kb-source { color: var(--primary); font-weight: 700; white-space: nowrap; }
+
+.kb-filters { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
+.kb-filters label { display: grid; gap: var(--space-2); color: var(--text-muted); font-weight: 700; }
+.kb-filters input, .kb-filters select { min-height: 44px; min-width: 10rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface-raised); padding: var(--space-2) var(--space-3); font: inherit; }
+.kb-count-line { color: var(--text-muted); margin: 0 0 var(--space-3); }
+
+.kb-table { width: 100%; border-collapse: collapse; }
+.kb-table th, .kb-table td { border-bottom: 1px solid var(--border); padding: var(--space-3); text-align: left; }
+.kb-table thead th { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+.kb-thin td, .kb-thin th { background: color-mix(in srgb, var(--caution) 8%, transparent); }
+.kb-thin-flag { margin-left: var(--space-2); color: var(--caution); font-size: 0.75rem; font-weight: 700; }
+.kb-link { border: 0; background: transparent; color: var(--primary); font: inherit; font-weight: 700; padding: 0; cursor: pointer; text-align: left; }
+.kb-link:hover { text-decoration: underline; }
+
+.kb-conflict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: var(--space-4); padding: var(--space-4); }
+.kb-conflict h3 { margin: 0 0 var(--space-2); font-size: 0.95rem; }
+.kb-conflict a { color: var(--primary); }
+
+@media (max-width: 900px) {
+  .kb-conflict { grid-template-columns: 1fr; }
+  .kb-fields { grid-template-columns: 1fr; }
+  .kb-fields dt { margin-top: var(--space-2); }
+  .kb-bars li { grid-template-columns: 7rem 1fr 2.5rem; }
+}
+
+/* The Chinese gloss is what a reader reads; the original stays one click away so
+   a claim can be checked against the words the authors actually used. */
+.kb-original { margin-top: var(--space-2); }
+.kb-original summary { color: var(--text-muted); font-size: 0.8rem; cursor: pointer; }
+.kb-original p { margin: var(--space-2) 0 0; color: var(--text-muted); font-size: 0.85rem; }

@@ -1,0 +1,166 @@
+.page-content { width: min(1280px, calc(100% - 48px)); margin: 0 auto; padding: var(--space-8) 0 80px; }
+/* min-width: 0 because every page-content is a grid and its children default
+   to `min-width: auto` — they grow to their own min-content rather than to the
+   track. The reports header did exactly that: a date-range that would have
+   wrapped never got the chance, so the header reached 706px inside a 362px
+   column and scrolled the whole page sideways. Capping the children instead
+   does not work: their `max-width: 100%` resolves against the header that
+   their own content just widened. */
+.page-content > * { min-width: 0; }
+.page-heading { display: flex; min-width: 0; align-items: end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-6); }
+.page-heading h1 { margin: var(--space-2) 0; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.05em; }
+.page-heading p:last-child { margin: 0; color: var(--text-muted); }
+.page-heading-actions { display: flex; gap: var(--space-2); }
+.data-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin-bottom: var(--space-4); }
+.period-navigator { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-4); }
+.period-controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.period-controls button { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface-raised); padding: 0 var(--space-3); font: inherit; }
+.period-controls strong { margin-left: var(--space-2); color: var(--text); font-size: 0.95rem; }
+.period-navigator label, .custom-period label { display: grid; gap: var(--space-1); color: var(--text-muted); font-size: 0.75rem; font-weight: 700; }
+.period-navigator select, .period-navigator input { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); padding: 0 var(--space-2); font: inherit; }
+.custom-period { display: flex; gap: var(--space-2); }
+.calendar-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-2); margin-bottom: var(--space-4); }
+.calendar-strip article { display: grid; min-height: 72px; gap: 2px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: var(--space-3); }
+.calendar-strip article.has-work { border-color: var(--primary); background: var(--surface-raised); }
+.calendar-strip article span, .calendar-strip article small { color: var(--text-muted); font-size: 0.78rem; }
+.data-toolbar label, .column-chooser { display: grid; gap: var(--space-2); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
+.data-toolbar input, .data-toolbar select { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); padding: 0 var(--space-3); font: inherit; font-weight: 400; }
+.data-toolbar select[multiple] { min-width: 150px; min-height: 96px; padding-block: var(--space-1); }
+.data-toolbar label > small { color: var(--text-muted); font-weight: 400; }
+.data-toolbar input { min-width: 240px; }
+.filter-options-warning { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); border: 1px solid color-mix(in srgb, var(--caution) 55%, var(--border)); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--caution) 10%, var(--surface)); padding: var(--space-3); }
+.column-chooser { position: relative; }
+.column-chooser summary { min-height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); cursor: pointer; padding: 0 var(--space-3); list-style: none; }
+.column-chooser summary::-webkit-details-marker { display: none; }
+.column-chooser > div { position: absolute; z-index: 4; top: calc(100% + 4px); right: 0; display: grid; min-width: 160px; gap: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: var(--space-3); box-shadow: var(--shadow-sm); }
+.column-chooser > div label { display: flex; grid-template-columns: none; align-items: center; font-weight: 400; white-space: nowrap; }
+.column-chooser-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.column-chooser-row span { display: inline-flex; gap: 2px; }
+.column-chooser-row button { min-width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); cursor: pointer; }
+.saved-view-chooser { position: relative; display: grid; gap: var(--space-2); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
+.saved-view-chooser summary { min-height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); cursor: pointer; padding: 0 var(--space-3); list-style: none; }
+.saved-view-chooser summary::-webkit-details-marker { display: none; }
+.saved-view-chooser > div { position: absolute; z-index: 4; top: calc(100% + 4px); right: 0; display: grid; width: min(520px, calc(100vw - 40px)); max-height: min(70vh, 620px); gap: var(--space-3); overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: var(--space-3); box-shadow: var(--shadow-sm); }
+.saved-view-chooser input { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); padding: 0 var(--space-2); }
+.saved-view-create { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2); }
+.saved-view-create label { display: grid; gap: var(--space-1); }
+.saved-view-row { display: grid; gap: var(--space-2); border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.saved-view-title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.saved-view-title > button { min-height: 44px; border: 0; color: var(--primary); background: transparent; padding: 0; text-align: left; font: inherit; font-weight: 700; }
+.saved-view-title > span { border-radius: 99px; color: var(--positive); background: color-mix(in srgb, var(--positive) 12%, transparent); padding: 2px var(--space-2); font-size: 0.72rem; }
+.saved-view-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.saved-view-actions .ui-button { min-height: 44px; padding-inline: var(--space-2); font-size: 0.8rem; }
+.saved-view-inline-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-raised); padding: var(--space-2); }
+.saved-view-inline-form label { display: grid; min-width: 180px; flex: 1; gap: var(--space-1); }
+.saved-view-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--danger); }
+.data-table-shell { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+.data-table { width: 100%; min-width: 760px; border-collapse: collapse; }
+.data-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.data-table th, .data-table td { height: 44px; border-bottom: 1px solid var(--border); padding: var(--space-3) var(--space-4); text-align: left; white-space: nowrap; }
+.data-table th { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.data-table tbody tr { cursor: pointer; }
+.data-table tbody tr:hover, .data-table tbody tr:focus-visible { background: var(--surface-raised); outline: 0; }
+.data-table tbody tr:focus-visible { box-shadow: inset 0 0 0 3px var(--caution); }
+.data-table td strong, .data-table td small { display: block; }
+.data-table td small { color: var(--text-muted); font-size: 0.78rem; }
+.density-compact .data-table th, .density-compact .data-table td { height: 34px; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.intensity-bar { display: inline-block; width: 72px; height: 8px; overflow: hidden; border-radius: 99px; background: var(--surface-raised); vertical-align: middle; }
+.intensity-bar > span:first-child { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--zone-1), var(--zone-3), var(--zone-5)); }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-4); color: var(--text-muted); font-size: 0.9rem; }
+.pagination > div { display: flex; gap: var(--space-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 767px) {
+  .page-content { width: min(100% - 28px, 560px); padding-top: var(--space-6); }
+  .page-heading { align-items: start; flex-direction: column; }
+  .page-heading-actions { flex-wrap: wrap; }
+  .data-toolbar { align-items: stretch; }
+  .data-toolbar label { flex: 1 1 45%; }
+  .data-toolbar input { min-width: 0; width: 100%; }
+  .filter-options-warning { align-items: flex-start; flex-direction: column; }
+  .saved-view-create { grid-template-columns: 1fr; }
+  .data-table { min-width: 100%; table-layout: fixed; }
+  .data-table th, .data-table td { overflow-wrap: anywhere; padding-inline: var(--space-2); white-space: normal; }
+  .pagination { align-items: start; flex-direction: column; }
+}
+@media (pointer: coarse) { .density-compact .data-table th, .density-compact .data-table td { height: 44px; } }
+
+/* Training log: one row per day, rest days included, weekly subtotals beneath.
+   A log that omits the blank days cannot show how a week was arranged, which
+   is the question it exists to answer. */
+.training-log { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.training-log caption { padding-bottom: var(--space-3); color: var(--text-muted); font-size: 0.84rem; text-align: left; }
+.training-log th, .training-log td { border-bottom: 1px solid var(--border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+.training-log thead th { color: var(--text-muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.training-log tbody th { min-width: 74px; font-weight: 600; white-space: nowrap; }
+.training-log tbody th small { margin-left: var(--space-2); color: var(--text-muted); font-weight: 400; }
+.training-log .log-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.training-log .log-what a { display: block; color: var(--text); }
+.training-log .log-what a small { display: block; color: var(--text-muted); font-size: 0.8em; }
+.training-log .log-what a + a { margin-top: var(--space-2); }
+
+/* A rest day is information, not an error, so it is quiet rather than absent. */
+.training-log .log-rest td, .training-log .log-rest th { color: var(--text-muted); }
+.training-log .log-rest-label { font-size: 0.85em; }
+
+.training-log .log-week th, .training-log .log-week td {
+  border-bottom: 2px solid var(--border);
+  background: var(--surface-raised);
+  font-weight: 700;
+}
+.training-log .log-load { width: 110px; }
+.log-bar { display: block; width: 100%; height: 8px; overflow: hidden; border-radius: 99px; background: var(--surface-raised); }
+.log-bar i { display: block; height: 100%; border-radius: 99px; background: var(--primary); }
+.training-log .log-week .log-bar { background: transparent; }
+
+@media (max-width: 700px) {
+  /* Pace, heart rate, the bar and the note all go: the shape of the week is
+     carried by date, content, distance and load, and everything else has to
+     fit inside 390px or the row cannot be read without scrolling sideways —
+     which is the one thing this table exists to avoid. The note stays
+     editable on a wider screen. */
+  .training-log th:nth-child(5), .training-log td:nth-child(5),
+  .training-log th:nth-child(6), .training-log td:nth-child(6),
+  .training-log th:nth-child(8), .training-log td:nth-child(8),
+  .training-log th:nth-child(9), .training-log td:nth-child(9) { display: none; }
+  .training-log th, .training-log td { padding: var(--space-2); }
+  .training-log tbody th { min-width: 0; }
+}
+
+/* A day's note, written where the day is being thought about. The endpoint
+   existed all along behind a single form that only ever wrote today, which is
+   why the table has stayed empty. */
+.training-log .log-note-cell { max-width: 260px; }
+.log-note {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  padding: var(--space-2);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+}
+.log-note:hover, .log-note:focus-visible { background: var(--surface-raised); color: var(--text); }
+.log-note-empty { min-height: 24px; color: var(--border); text-align: center; }
+.log-note-empty:hover, .log-note-empty:focus-visible { color: var(--primary); }
+.log-note-editor { display: grid; gap: var(--space-2); }
+.log-note-editor textarea {
+  min-height: 68px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--text);
+  padding: var(--space-2);
+  font: inherit;
+  font-size: 0.86rem;
+  resize: vertical;
+}
+.log-note-editor > div { display: flex; gap: var(--space-2); }
+
+/* Two readings of the same period. The log answers how a week was arranged;
+   the list answers which activities match. Stacking both meant scrolling past
+   a month of days to reach a filtered result. */
+.view-switch { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }

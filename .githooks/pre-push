@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+scanner="$root/scripts/check_repo_privacy.py"
+zero=0000000000000000000000000000000000000000
+
+while read -r _local_ref local_oid _remote_ref remote_oid; do
+    [ "$local_oid" = "$zero" ] && continue
+    python3 "$root/scripts/check_public_history.py" --root "$root" --ref "$local_oid"
+    # A rewritten history leaves the remote tip unreachable here, and
+    # "$remote_oid..$local_oid" is then not a range at all — the scan would die
+    # with "Invalid revision range" and the push would be rejected for the
+    # wrong reason. A force-push is also when the full scan matters most,
+    # because every commit being published is new to the remote.
+    if [ "$remote_oid" = "$zero" ] || ! git cat-file -e "${remote_oid}^{commit}" 2>/dev/null; then
+        python3 "$scanner" --root "$root" --history "$local_oid"
+    else
+        python3 "$scanner" --root "$root" --history "$remote_oid..$local_oid"
+    fi
+done

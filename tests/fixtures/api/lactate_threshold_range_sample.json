@@ -1,0 +1,19 @@
+{
+  "_fixture": "Synthetic Garmin-shaped lactate-threshold history; contains no personal or production data.",
+  "speed": [
+    {
+      "from": "2030-01-01",
+      "until": "2030-01-01",
+      "series": "running",
+      "value": 0.4,
+      "updatedDate": "2030-01-01"
+    },
+    {
+      "from": "2030-01-08",
+      "until": "2030-01-08",
+      "series": "running",
+      "value": 0.35,
+      "updatedDate": "2030-01-08"
+    }
+  ]
+}

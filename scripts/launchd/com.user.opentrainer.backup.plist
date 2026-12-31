@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.user.opentrainer.backup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__RUNTIME_BIN__</string>
+    <string>--config</string>
+    <string>__CONFIG_PATH__</string>
+    <string>backup</string>
+    <string>--out</string>
+    <string>__BACKUP_DIR__</string>
+    <string>--keep</string>
+    <string>8</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OPENTRAINER_CONFIG</key>
+    <string>__CONFIG_PATH__</string>
+    <key>OPENTRAINER_BACKUP_DIR</key>
+    <string>__BACKUP_DIR__</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>6</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/backup.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/backup.err</string>
+  <key>WorkingDirectory</key>
+  <string>__APP_SUPPORT__</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

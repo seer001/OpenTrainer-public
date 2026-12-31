@@ -1,0 +1,112 @@
+.performance-page, .recovery-page { display: grid; gap: var(--space-4); }
+.performance-page .page-heading, .recovery-page .page-heading { margin-bottom: 0; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.section-heading h2 { margin: 0; }
+.performance-domain-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.performance-domain-nav a { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 var(--space-3); color: var(--text); text-decoration: none; }
+.performance-domain-nav a:hover, .performance-domain-nav a:focus-visible { border-color: var(--primary); color: var(--primary); }
+.section-heading select { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); padding: 0 var(--space-3); }
+.curve-points { display: flex; align-items: end; gap: 4px; height: 180px; border-bottom: 1px solid var(--border); padding: var(--space-4); }
+.curve-points span { min-width: 12px; flex: 1; border-radius: 4px 4px 0 0; background: var(--primary); }
+.prognosis-table { display: grid; }
+.prognosis-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
+.prognosis-row span:last-child { color: var(--text-muted); }
+.prognosis-head { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+.recovery-page textarea { width: 100%; min-height: 120px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface-raised); padding: var(--space-3); font: inherit; resize: vertical; }
+.recovery-page .ui-button { margin-top: var(--space-3); }
+.recovery-components { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
+.recovery-trend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.recovery-trend-chart { min-width: 0; overflow: hidden; }
+.recovery-trend-chart svg { min-width: 0; height: auto; aspect-ratio: 2 / 1; }
+.recovery-trend-chart svg:focus-visible { outline: 3px solid var(--caution); outline-offset: -3px; }
+.chart-data-table { margin-top: var(--space-3); }
+.chart-data-table summary { min-height: 44px; display: inline-flex; align-items: center; color: var(--primary); cursor: pointer; }
+.event-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.event-form { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+.event-form input, .event-form select, .event-form textarea { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); padding: 0 var(--space-3); font: inherit; }
+.event-form textarea { min-height: 72px; padding-block: var(--space-2); resize: vertical; }
+.subjective-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.subjective-grid label { display: grid; gap: var(--space-1); color: var(--text-muted); font-size: 0.85rem; }
+.subjective-grid input { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); padding: 0 var(--space-3); font: inherit; }
+.event-list li { display: flex; justify-content: space-between; gap: var(--space-3); border-bottom: 1px solid var(--border); padding: var(--space-3) 0; }
+.event-list span { color: var(--text-muted); }
+@media (max-width: 900px) { .recovery-trend-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .prognosis-row { grid-template-columns: 1fr; gap: var(--space-1); } .prognosis-head { display: none; } .event-list li { align-items: start; flex-direction: column; } .subjective-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* A day of continuous samples. Each series gets its own chart because they
+   arrive at different cadences — heart rate every two minutes, blood oxygen
+   roughly hourly — and one shared axis would leave most rows empty. */
+.intraday-grid { display: grid; gap: var(--space-6); }
+.intraday-day { display: inline-flex; align-items: center; gap: var(--space-2); }
+.intraday-day input { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--text); padding: 0 var(--space-3); font: inherit; }
+
+/* Prescribed paces. Each zone says what it is for, because "T 5:36/km" only
+   helps someone who already knows what T means. */
+.training-paces { margin-top: var(--space-5); }
+.training-paces h3 { margin: 0; font-size: 1rem; }
+.pace-list li { align-items: start; gap: var(--space-4); }
+.pace-list li > span { display: grid; gap: 2px; }
+.pace-list li > span small { font-size: 0.8rem; line-height: 1.5; }
+.pace-list li > strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* TSB Chart Zone Pills & Zero Line */
+.chart-zero-line {
+  stroke: var(--border);
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.chart-zone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.chart-zone-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.chart-zone-pill.tone-positive {
+  border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+  background: color-mix(in srgb, var(--positive) 10%, transparent);
+  color: var(--positive);
+}
+
+.chart-zone-pill.tone-neutral {
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.chart-zone-pill.tone-caution {
+  border-color: color-mix(in srgb, var(--caution) 35%, transparent);
+  background: color-mix(in srgb, var(--caution) 10%, transparent);
+  color: var(--caution);
+}
+
+.chart-zone-pill.tone-danger {
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+
+/* Enhanced Subjective Grid */
+.subjective-grid label {
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.subjective-grid input:focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  outline-offset: 1px;
+}
+

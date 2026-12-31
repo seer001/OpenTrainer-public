@@ -1,0 +1,132 @@
+.planning-page, .equipment-page, .reports-page, .settings-page, .metadata-page { display: grid; gap: var(--space-4); }
+.planning-heading { align-items: end; }
+.planning-plan-bar { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); }
+.planning-plan-bar > label { display: grid; min-width: min(420px, 100%); gap: var(--space-2); color: var(--text-muted); font-weight: 700; }
+.planning-plan-bar select, .planning-form input, .planning-form select { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); padding: 0 var(--space-3); font: inherit; }
+.planning-lifecycle-actions, .planning-form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.planning-builder { display: grid; gap: var(--space-4); }
+.planning-builder h2, .planning-insights h2, .planning-section-heading h2 { margin: var(--space-1) 0; }
+.planning-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.planning-form label { display: grid; align-content: start; gap: var(--space-2); color: var(--text-muted); font-weight: 700; }
+.planning-form-actions { grid-column: 1 / -1; }
+.planning-preview { display: grid; gap: var(--space-4); border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.planning-phase-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2); }
+.planning-phase-strip > div { display: grid; gap: var(--space-1); border-left: 3px solid var(--primary); border-radius: var(--radius-sm); background: var(--surface-raised); padding: var(--space-3); }
+.planning-phase-strip span { color: var(--text-muted); font-size: 0.8rem; }
+.planning-insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.planning-insights > .ui-card { display: grid; align-content: start; gap: var(--space-3); }
+.planning-analysis-grid { align-items: stretch; }
+.planning-section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.planning-menu-table { display: grid; overflow-x: auto; }
+.planning-menu-table > div { display: grid; grid-template-columns: minmax(105px, 0.8fr) minmax(90px, 1fr) minmax(100px, 1fr) minmax(80px, 0.7fr) minmax(70px, 0.6fr); align-items: center; gap: var(--space-3); min-width: 620px; border-top: 1px solid var(--border); padding: var(--space-3) 0; }
+.planning-menu-table time, .planning-menu-table span { color: var(--text-muted); }
+.planning-change-list, .planning-adherence-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.planning-change-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-2); }
+.planning-change-list small { grid-column: 1 / -1; color: var(--text-muted); }
+.planning-adherence-list li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-2); }
+.planning-adherence-list small { color: var(--text-muted); }
+.planning-page .toast { display: flex; align-items: center; gap: var(--space-3); }
+.planning-page .toast button { min-width: 44px; min-height: 44px; border: 0; color: inherit; background: transparent; font-size: 1.25rem; cursor: pointer; }
+.plan-calendar, .equipment-grid, .report-grid, .settings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.plan-calendar > .ui-card { min-height: 150px; }
+.plan-calendar header, .equipment-category-header { display: flex; align-items: start; justify-content: space-between; gap: var(--space-3); }
+.plan-calendar header span, .equipment-category-header > div > span, .equipment-row span, .muted { color: var(--text-muted); font-size: 0.85rem; }
+.workout-row, .equipment-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--border); padding: var(--space-3) 0; }
+.workout-row > div, .equipment-row > div:first-child { display: grid; gap: var(--space-1); }
+.equipment-category-header h2 { margin: 0 0 var(--space-1); }
+.equipment-progress { width: 90px; height: 8px; overflow: hidden; border-radius: 99px; background: var(--surface-raised); }
+.equipment-progress i { display: block; height: 100%; background: var(--caution); }
+.equipment-usage { display: grid; gap: var(--space-1); min-width: 110px; }
+.equipment-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.equipment-inline-editor, .equipment-item-create { width: 100%; }
+.report-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.report-toolbar label, .settings-grid label { display: grid; gap: var(--space-2); color: var(--text-muted); font-weight: 700; }
+.report-toolbar select, .settings-grid input:not([type="checkbox"]), .settings-grid select { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); padding: 0 var(--space-3); font: inherit; }
+.report-bars { display: flex; height: 190px; align-items: end; gap: 4px; border-bottom: 1px solid var(--border); padding: var(--space-4); }
+.report-bars div { min-width: 8px; flex: 1; border-radius: 4px 4px 0 0; background: var(--primary); }
+.report-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.report-list li { display: flex; justify-content: space-between; gap: var(--space-3); border-bottom: 1px solid var(--border); padding: var(--space-2) 0; }
+.report-list small { color: var(--text-muted); }
+.settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.settings-grid .ui-card { display: grid; align-content: start; gap: var(--space-4); }
+.settings-grid h2 { margin: 0; }
+.settings-grid p { line-height: 1.5; }
+.settings-grid .map-consent-setting { min-height: 44px; display: flex; align-items: center; gap: var(--space-2); color: var(--text); }
+.settings-grid .map-consent-setting input { width: 1.1rem; height: 1.1rem; }
+.portability-actions { display: grid; gap: var(--space-3); }
+.backup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block: var(--space-3); }
+.file-picker { display: inline-flex !important; align-items: center; width: fit-content; color: var(--text) !important; cursor: pointer; }
+.file-picker input { min-height: auto !important; border: 0 !important; padding: var(--space-2) 0 !important; }
+.export-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.export-links a { color: var(--primary); font-weight: 700; }
+.metadata-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.metadata-section { display: grid; min-width: 0; gap: var(--space-4); }
+.metadata-section .section-heading p { margin: var(--space-1) 0 0; }
+.metadata-create-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; border-bottom: 1px solid var(--border); padding-bottom: var(--space-4); }
+.metadata-create-form .ui-button { align-self: end; }
+.metadata-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.metadata-list > li { display: grid; gap: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3); }
+.metadata-list > li.is-archived { opacity: 0.78; background: var(--surface-raised); }
+.metadata-item-summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
+.metadata-item-summary > div { display: grid; min-width: 0; gap: var(--space-1); }
+.metadata-item-summary > div span { overflow: hidden; color: var(--text-muted); font-size: 0.82rem; text-overflow: ellipsis; white-space: nowrap; }
+.metadata-color { width: 16px; height: 16px; border: 1px solid var(--border); border-radius: 50%; }
+.metadata-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.metadata-inline-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.metadata-partial, .metadata-mutation-error { border: 1px solid color-mix(in srgb, var(--caution) 55%, var(--border)); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--caution) 10%, var(--surface)); padding: var(--space-3) var(--space-4); }
+.metadata-mutation-error { border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.metadata-confirm { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; background: #020617b3; padding: var(--space-4); }
+.metadata-confirm > div { display: grid; width: min(460px, 100%); gap: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+.metadata-confirm h2, .metadata-confirm p { margin: 0; }
+.metadata-confirm p { color: var(--text-muted); line-height: 1.5; }
+.metadata-confirm > div > div { display: flex; justify-content: flex-end; gap: var(--space-2); }
+@media (max-width: 1000px) { .planning-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .planning-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .plan-calendar, .equipment-grid, .report-grid, .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .planning-plan-bar { align-items: stretch; flex-direction: column; } }
+@media (max-width: 900px) { .metadata-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .plan-calendar, .equipment-grid, .report-grid, .settings-grid, .planning-form, .planning-insights { grid-template-columns: 1fr; } .workout-row, .equipment-row { align-items: start; flex-direction: column; } .equipment-actions { justify-content: flex-start; } .planning-section-heading { align-items: start; flex-direction: column; } .planning-lifecycle-actions { align-items: stretch; flex-direction: column; } .metadata-create-form, .metadata-inline-editor { grid-template-columns: 1fr; } .metadata-item-summary { grid-template-columns: auto minmax(0, 1fr); } .metadata-item-summary .ui-status { grid-column: 2; } }
+
+/* Direction of travel, not judgement: more volume is not automatically good
+   and less is not automatically bad, so these read as up and down rather than
+   as success and failure. */
+.delta-up { color: var(--primary); font-variant-numeric: tabular-nums; }
+.delta-down { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* Totals over a window of their own, so "how far this year" does not require
+   changing the period every other panel on the page is using. */
+.sport-total-window select { min-height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--text); padding: 0 var(--space-3); font: inherit; }
+.sport-total-list li > span { display: grid; gap: 2px; }
+.sport-total-list li > strong { font-variant-numeric: tabular-nums; }
+
+/* Comparison controls. Grouping by temperature carries a sport with it,
+   because "how much does heat cost me" is a question about one sport. */
+.comparison-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-3); }
+.comparison-controls label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.comparison-controls select { min-height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--text); padding: 0 var(--space-3); font: inherit; }
+
+/* Adaptation: the verdict, its confidence, and how fast the effect fades. */
+.planning-week-verdict { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
+.planning-note { color: var(--text-muted); font-size: 0.85rem; margin: 0; }
+.planning-missing { color: var(--caution); }
+.planning-modulations { margin-bottom: var(--space-3); }
+.planning-modulations ul { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.planning-modulations li { display: grid; grid-template-columns: 4.5rem 1fr 3rem; align-items: center; gap: var(--space-2); font-size: 0.85rem; }
+.planning-modulation-bar { display: flex; justify-content: center; height: 6px; border-radius: 99px; background: var(--surface-raised); }
+.planning-modulation-bar i { display: block; height: 100%; border-radius: 99px; }
+.planning-modulation-bar i.down { background: var(--caution); }
+.planning-modulation-bar i.up { background: var(--positive); }
+.planning-modulation-value { color: var(--text-muted); text-align: right; }
+.planning-adaptation-actions { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.planning-injury-form { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.planning-injury-form label { display: grid; gap: var(--space-2); color: var(--text-muted); font-weight: 700; }
+.planning-injury-form select, .planning-injury-form input { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface-raised); padding: var(--space-2) var(--space-3); font: inherit; }
+
+/* Routine (no goal race): the summary, the three-zone balance, and the adopt column. */
+.routine-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.routine-distribution { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.routine-distribution li { display: grid; gap: var(--space-1); border-top: 1px solid var(--border); padding-top: var(--space-2); }
+.routine-distribution span, .routine-distribution small { color: var(--text-muted); }
+.routine-distribution strong { font-size: 1.25rem; }
+.routine-menu-table > div { grid-template-columns: minmax(105px, 0.8fr) minmax(90px, 1fr) minmax(70px, 0.6fr) minmax(80px, 0.7fr) minmax(88px, 0.6fr); }
+.routine-adopted { color: var(--text-muted); }
+.routine-history { margin-top: var(--space-4); }
+.routine-history h3 { margin-bottom: var(--space-2); }

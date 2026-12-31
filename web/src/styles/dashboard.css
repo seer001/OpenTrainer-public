@@ -1,0 +1,258 @@
+.dashboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.dashboard-panel { min-height: 180px; display: flex; flex-direction: column; gap: var(--space-4); }
+.dashboard-panel.width-3 { grid-column: span 3; }
+.dashboard-panel.width-2 { grid-column: span 2; }
+.dashboard-panel > header { display: flex; align-items: start; justify-content: space-between; gap: var(--space-3); }
+.dashboard-panel-actions { display: flex; align-items: center; gap: var(--space-2); }
+.dashboard-panel h2 { margin: var(--space-1) 0 0; font-size: 1.15rem; }
+.dashboard-panel > a { margin-top: auto; }
+.dashboard-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-3); }
+.dashboard-copy { display: grid; align-content: center; min-height: 80px; }
+.dashboard-note { align-self: center; color: var(--text-muted); font-size: 0.85rem; }
+.dashboard-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.dashboard-list li { display: flex; justify-content: space-between; gap: var(--space-3); border-bottom: 1px solid var(--border); padding-bottom: var(--space-2); }
+.dashboard-list li span { color: var(--text-muted); }
+.dashboard-activity-list a { display: grid; gap: var(--space-1); color: var(--text); text-decoration: none; }
+.dashboard-activity-list a:hover { color: var(--accent); }
+.dashboard-activity-list small { color: var(--text-muted); }
+.panel-editor { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.panel-editor > div { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.panel-editor small { color: var(--text-muted); }
+.toast { position: fixed; z-index: 50; right: var(--space-5); bottom: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-sm); }
+.dashboard-toast { display: flex; align-items: center; gap: var(--space-3); }
+.dashboard-toast button { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.25rem; }
+@media (max-width: 900px) { .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-panel.width-3 { grid-column: span 2; } }
+@media (max-width: 600px) { .dashboard-grid { grid-template-columns: 1fr; } .dashboard-panel.width-2, .dashboard-panel.width-3 { grid-column: span 1; } .dashboard-list li { align-items: start; flex-direction: column; } }
+
+/* Coach Guidance Perspective Card */
+.coach-guidance-card {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.coach-guidance-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--primary);
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.coach-guidance-card.tone-positive::before {
+  background: var(--positive);
+}
+
+.coach-guidance-card.tone-caution::before {
+  background: var(--caution);
+}
+
+.coach-guidance-card.tone-danger::before {
+  background: var(--danger);
+}
+
+.coach-guidance-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.coach-guidance-title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coach-guidance-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.coach-guidance-card.tone-positive .coach-guidance-badge {
+  color: var(--positive);
+}
+
+.coach-guidance-card.tone-caution .coach-guidance-badge {
+  color: var(--caution);
+}
+
+.coach-guidance-card.tone-danger .coach-guidance-badge {
+  color: var(--danger);
+}
+
+.coach-guidance-headline {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.coach-guidance-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.coach-guidance-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.coach-guidance-metrics {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.coach-stat-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 0.82rem;
+}
+
+.coach-stat-label {
+  color: var(--text-muted);
+}
+
+.coach-stat-value {
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.coach-guidance-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.coach-deep-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.coach-deep-link:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* Activity Stream Card Styling */
+.dashboard-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dashboard-activity-card-item {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  padding: var(--space-2) var(--space-3) !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dashboard-activity-card-item:hover {
+  border-color: var(--athletic-cyan) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-activity-card-item a {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-decoration: none;
+}
+
+.dashboard-activity-card-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.dashboard-activity-icon {
+  font-size: 1.25rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.dashboard-activity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dashboard-activity-info strong {
+  font-size: 0.92rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-activity-info span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dashboard-activity-card-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.dashboard-activity-stat {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.dashboard-activity-substat {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+

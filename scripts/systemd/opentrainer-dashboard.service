@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenTrainer dashboard (loopback only)
+Documentation=https://github.com/seer001/OpenTrainer-public
+
+[Service]
+Type=simple
+WorkingDirectory=__PROJECT_DIR__
+Environment=OPENTRAINER_CONFIG=__CONFIG_PATH__
+# The app refuses any non-loopback address; this is belt and braces.
+ExecStart=__RUNTIME_BIN__ --config __CONFIG_PATH__ dashboard --address 127.0.0.1 --port 8000
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,58 @@
+# Data — never commit personal physiological data
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+raw/
+*.fit
+*.fit.gz
+*.gpx
+*.gpx.gz
+*.tcx
+*.tcx.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+/build/
+/dist/
+# Vite build artifacts packaged into the wheel by the committed-ref release builder
+src/opentrainer/web_dist/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/coverage.json
+htmlcov/
+
+# Generated reports may contain health metrics or location-derived details
+/reports/*-report*
+/*-report.html
+/lt-report*.html
+/docs/project-audit-*.md
+
+# venv
+.venv/
+venv/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Secrets
+.env*
+!.env.example
+config.toml
+!.streamlit/config.toml

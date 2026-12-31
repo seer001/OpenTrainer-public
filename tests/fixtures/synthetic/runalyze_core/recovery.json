@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-06-10",
+  "max_age_days": 1,
+  "wellness": [
+    {
+      "date": "2026-06-08",
+      "resting_hr": 48.0,
+      "sleep_score": 82.0,
+      "sleep_duration_s": 27000.0
+    }
+  ],
+  "hrv": [
+    {
+      "date": "2026-06-08",
+      "last_night_avg_ms": 62.0,
+      "weekly_avg_ms": 60.0
+    }
+  ],
+  "load": [
+    {"date": "2026-06-08", "atl": 35.0}
+  ]
+}

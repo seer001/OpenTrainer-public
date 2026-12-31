@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "baseline_kind": "structural_visual_contract",
+  "capture": {
+    "route": "/",
+    "locale": "zh-TW",
+    "timezone_id": "Asia/Taipei",
+    "device_scale_factor": 1,
+    "animations": "disabled",
+    "caret": "hidden",
+    "density": "comfortable"
+  },
+  "scenarios": [
+    {
+      "id": "app-shell-light-390",
+      "theme": "light",
+      "viewport": { "width": 390, "height": 844 },
+      "contract": {
+        "layout": "mobile",
+        "topbar_height": { "min": 116, "max": 118 },
+        "main_left": 0,
+        "main_width": 390,
+        "sidebar_width": 0,
+        "menu_visible": true,
+        "mobile_dock_visible": true,
+        "horizontal_overflow": 0,
+        "tokens": {
+          "--bg": "#f4f7fb",
+          "--surface": "#fff",
+          "--border": "#cbd5e1",
+          "--text": "#172033"
+        }
+      }
+    },
+    {
+      "id": "app-shell-light-768",
+      "theme": "light",
+      "viewport": { "width": 768, "height": 900 },
+      "contract": {
+        "layout": "tablet",
+        "topbar_height": { "min": 72, "max": 72 },
+        "main_left": 0,
+        "main_width": 768,
+        "sidebar_width": 0,
+        "menu_visible": true,
+        "mobile_dock_visible": false,
+        "horizontal_overflow": 0,
+        "tokens": {
+          "--bg": "#f4f7fb",
+          "--surface": "#fff",
+          "--border": "#cbd5e1",
+          "--text": "#172033"
+        }
+      }
+    },
+    {
+      "id": "app-shell-light-1440",
+      "theme": "light",
+      "viewport": { "width": 1440, "height": 900 },
+      "contract": {
+        "layout": "desktop",
+        "topbar_height": { "min": 72, "max": 72 },
+        "main_left": 248,
+        "main_width": 1192,
+        "sidebar_width": 248,
+        "menu_visible": false,
+        "mobile_dock_visible": false,
+        "horizontal_overflow": 0,
+        "tokens": {
+          "--bg": "#f4f7fb",
+          "--surface": "#fff",
+          "--border": "#cbd5e1",
+          "--text": "#172033"
+        }
+      }
+    },
+    {
+      "id": "app-shell-dark-390",
+      "theme": "dark",
+      "viewport": { "width": 390, "height": 844 },
+      "contract": {
+        "layout": "mobile",
+        "topbar_height": { "min": 116, "max": 118 },
+        "main_left": 0,
+        "main_width": 390,
+        "sidebar_width": 0,
+        "menu_visible": true,
+        "mobile_dock_visible": true,
+        "horizontal_overflow": 0,
+        "tokens": {
+          "--bg": "#0b1120",
+          "--surface": "#111c2d",
+          "--border": "#2c3d52",
+          "--text": "#e5e7eb"
+        }
+      }
+    },
+    {
+      "id": "app-shell-dark-768",
+      "theme": "dark",
+      "viewport": { "width": 768, "height": 900 },
+      "contract": {
+        "layout": "tablet",
+        "topbar_height": { "min": 72, "max": 72 },
+        "main_left": 0,
+        "main_width": 768,
+        "sidebar_width": 0,
+        "menu_visible": true,
+        "mobile_dock_visible": false,
+        "horizontal_overflow": 0,
+        "tokens": {
+          "--bg": "#0b1120",
+          "--surface": "#111c2d",
+          "--border": "#2c3d52",
+          "--text": "#e5e7eb"
+        }
+      }
+    },
+    {
+      "id": "app-shell-dark-1440",
+      "theme": "dark",
+      "viewport": { "width": 1440, "height": 900 },
+      "contract": {
+        "layout": "desktop",
+        "topbar_height": { "min": 72, "max": 72 },
+        "main_left": 248,
+        "main_width": 1192,
+        "sidebar_width": 248,
+        "menu_visible": false,
+        "mobile_dock_visible": false,
+        "horizontal_overflow": 0,
+        "tokens": {
+          "--bg": "#0b1120",
+          "--surface": "#111c2d",
+          "--border": "#2c3d52",
+          "--text": "#e5e7eb"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,643 @@
+.activity-detail-page { max-width: 1320px; }
+.detail-header { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }
+.detail-header h1 { margin: var(--space-2) 0; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.05em; }
+.detail-header p:last-child { margin: 0; color: var(--text-muted); }
+.detail-header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.detail-export-link { display: inline-flex; align-items: center; text-decoration: none; }
+.detail-export-note { flex-basis: 100%; color: var(--text-muted); text-align: right; }
+/* minmax(0, …) rather than 1fr: a plain `1fr` track will not shrink below its
+   content's min-content width, so one metric with a long label or context line
+   widens every column and pushes the grid past the viewport. */
+.detail-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-5); }
+.detail-summary > * { min-width: 0; }
+.detail-tabs { display: flex; gap: var(--space-1); overflow-x: auto; border-bottom: 1px solid var(--border); margin-bottom: var(--space-4); }
+.detail-tabs button { border: 0; border-bottom: 3px solid transparent; color: var(--text-muted); background: transparent; padding: var(--space-3) var(--space-4); font: inherit; cursor: pointer; }
+.detail-tabs button.active, .detail-tabs button:hover { border-bottom-color: var(--primary); color: var(--text); }
+.detail-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-4); }
+.detail-grid h2, .activity-detail-page h2 { margin-top: 0; }
+.editor-form { display: grid; gap: var(--space-4); }
+.editor-form label { display: grid; gap: var(--space-2); color: var(--text-muted); font-weight: 700; }
+.editor-form input:not([type="checkbox"]), .editor-form textarea, .editor-form select { min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); background: var(--surface-raised); padding: var(--space-3); font: inherit; }
+.editor-form textarea { min-height: 120px; resize: vertical; }
+.editor-form label:has(input[type="checkbox"]) { display: flex; align-items: center; }
+.editor-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.metadata-choice-group { display: flex; flex-wrap: wrap; gap: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3); }
+.metadata-choice-group legend { color: var(--text); font-weight: 800; }
+.metadata-choice-group label { min-height: 44px; display: inline-flex; flex-direction: row; align-items: center; gap: var(--space-2); border-radius: var(--radius-sm); background: var(--surface-raised); padding: var(--space-2) var(--space-3); color: var(--text); font-weight: 600; }
+.metadata-choice-group label small { color: var(--text-muted); font-weight: 400; }
+.metadata-color { width: 12px; height: 12px; border-radius: 50%; }
+.conflict-box { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); border: 1px solid var(--danger); border-radius: var(--radius-md); margin-bottom: var(--space-4); padding: var(--space-4); }
+.series-picker { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+.chart-empty { color: var(--text-muted); }
+/* min-width: 0 for the same reason as .ui-table-scroll — see ui.css. */
+.detail-table-scroll { min-width: 0; overflow-x: auto; }
+.detail-table { width: 100%; border-collapse: collapse; }
+.detail-table th, .detail-table td { border-bottom: 1px solid var(--border); padding: var(--space-3); text-align: left; }
+.detail-table th { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; }
+.lap-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.lap-heading label { display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); }
+.lap-noncanonical { color: var(--text-muted); }
+.zone-row { display: grid; grid-template-columns: 60px 90px 1fr; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.zone-progress { height: 8px; overflow: hidden; border-radius: 99px; background: var(--surface-raised); }
+.zone-progress i { display: block; height: 100%; background: var(--primary); }
+.intensity-summary { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.intensity-heading { display: flex; align-items: start; justify-content: space-between; gap: var(--space-3); }
+.intensity-heading h3 { margin: 0; }
+.intensity-heading p { max-width: 68ch; margin: var(--space-1) 0 0; color: var(--text-muted); }
+.intensity-version { color: var(--text-muted); font-size: 0.72rem; font-family: var(--font-mono, monospace); }
+.run-walk-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.run-walk-summary > div { display: grid; gap: var(--space-1); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); padding: var(--space-3); }
+.run-walk-summary > div span, .run-walk-summary > div small { color: var(--text-muted); }
+.run-walk-summary > div strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.run-walk-summary > p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: 0.82rem; }
+.intensity-unsupported, .intensity-warnings { margin: 0; color: var(--text-muted); }
+.intensity-metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.intensity-metric { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3); }
+.intensity-metric > header { display: flex; justify-content: space-between; gap: var(--space-2); }
+.intensity-metric h4 { margin: 0; }
+.intensity-metric > header span { color: var(--text-muted); font-size: 0.75rem; }
+.intensity-metric > p, .intensity-metric > small { color: var(--text-muted); font-size: 0.78rem; overflow-wrap: anywhere; }
+.intensity-state-stale_basis { border-color: var(--caution); }
+.intensity-state-missing, .intensity-state-unsupported { border-style: dashed; }
+.intensity-zone-list { display: grid; gap: var(--space-1); margin: var(--space-3) 0; padding: 0; list-style: none; }
+.intensity-zone-list li { display: grid; grid-template-columns: 12px minmax(3rem, 1fr) auto auto; align-items: center; gap: var(--space-2); font-size: 0.78rem; }
+.intensity-zone-list li small { color: var(--text-muted); min-width: 3ch; text-align: right; }
+.intensity-zone-swatch { width: 10px; height: 10px; border: 1px solid var(--text-muted); border-radius: 2px; background: repeating-linear-gradient(45deg, var(--unknown) 0 2px, transparent 2px 4px); }
+.intensity-zone-z1 { background-color: var(--zone-1); }
+.intensity-zone-z2 { background-color: var(--zone-2); }
+.intensity-zone-z3 { background-color: var(--zone-3); }
+.intensity-zone-z4 { background-color: var(--zone-4); }
+.intensity-zone-z5, .intensity-zone-high_run { background-color: var(--zone-5); }
+.intensity-zone-z6 { background-color: var(--danger); }
+.intensity-zone-walk { background-color: var(--zone-1); }
+.intensity-zone-low_run { background-color: var(--zone-2); }
+.intensity-zone-middle_run { background-color: var(--zone-3); }
+.source-zone-details { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.source-zone-details summary { cursor: pointer; color: var(--text-muted); }
+.route-map-consent, .route-map-enhancement { display: grid; gap: var(--space-3); border-top: 1px solid var(--border); margin-top: var(--space-4); padding-top: var(--space-4); }
+.route-map-consent h3, .route-map-enhancement h3 { margin: 0; }
+.route-map-consent p { max-width: 70ch; margin: 0; color: var(--text-muted); }
+.route-map-consent > div, .route-map-heading, .route-map-failure > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.route-map-failure { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.activity-map { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.activity-map-canvas { width: 100%; height: min(55vh, 480px); min-height: 320px; background: var(--surface-raised); }
+.activity-map-attribution { margin: 0; background: var(--surface-raised); padding: var(--space-2) var(--space-3); color: var(--text-muted); font-size: 0.75rem; text-align: right; }
+.activity-map-attribution a { color: inherit; }
+@media (max-width: 700px) { .detail-header { align-items: start; flex-direction: column; } .detail-header-actions { justify-content: flex-start; } .detail-export-note { text-align: left; } .detail-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .detail-grid, .editor-form-row, .intensity-metric-grid { grid-template-columns: 1fr; } .run-walk-summary { grid-template-columns: 1fr; } .conflict-box { align-items: start; flex-direction: column; } }
+
+/* Grouped device metrics on the overview tab. Sections carry their own
+   heading so an athlete can find "running dynamics" without reading every
+   figure. */
+.activity-metric-section { margin-top: var(--space-6); }
+.activity-metric-section h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Faster than average reads as a gain, slower as a cost. Tabular figures so
+   the signs line up down the column. */
+.lap-delta { font-variant-numeric: tabular-nums; }
+
+/* Choosing how an activity is cut up. The device's laps are wherever the
+   athlete pressed the button; even splits answer a different question. */
+.lap-mode { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.lap-mode label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.lap-mode select { min-height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--text); padding: 0 var(--space-3); font: inherit; }
+
+/* One column below 480px. Two 170px cards cannot hold a metric label, its
+   value and a line of context without one of them wrapping to shreds. */
+@media (max-width: 480px) {
+  .detail-summary { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Flagship Athletic Cockpit Styles */
+.detail-hero-banner {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-card) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-hero-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--athletic-cyan), var(--athletic-orange));
+}
+
+.hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sport-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.sport-badge.sport-running {
+  background: var(--athletic-glow-cyan);
+  border-color: var(--athletic-cyan);
+  color: var(--athletic-cyan);
+}
+
+.sport-badge.sport-cycling {
+  background: var(--athletic-glow-green);
+  border-color: var(--athletic-green);
+  color: var(--athletic-green);
+}
+
+.sport-badge.sport-hiking, .sport-badge.sport-walking {
+  background: var(--athletic-glow-orange);
+  border-color: var(--athletic-orange);
+  color: var(--athletic-orange);
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 0.75rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.hero-chip strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Big 4 Hero Metrics Display */
+.hero-big-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.hero-metric-cell {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-metric-cell:hover {
+  border-color: var(--athletic-cyan);
+}
+
+.hero-metric-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hero-metric-value {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.hero-metric-context {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Garmin Training Effect Dual-Track Gauge */
+.te-cockpit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.te-cockpit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.te-cockpit-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.te-gauges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.te-gauge-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+
+.te-gauge-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.te-gauge-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.te-gauge-val-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.te-gauge-number {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.te-gauge-badge {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+  background: var(--surface-card);
+  color: var(--text-muted);
+}
+
+.te-bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--surface-card);
+  overflow: hidden;
+  display: flex;
+}
+
+.te-bar-segment {
+  height: 100%;
+  transition: opacity 0.2s;
+}
+
+.te-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #93c5fd 0%, #86efac 35%, #fcd34d 65%, #fdba74 85%, #f43f5e 100%);
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(0, 192, 243, 0.4);
+}
+
+.te-bar-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* Dynamics Cockpit: GCT Balance Bilateral Scale & Cadence Meter */
+.dynamics-cockpit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.dynamics-meter-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dynamics-meter-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.gct-balance-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gct-balance-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.gct-balance-track {
+  position: relative;
+  height: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+}
+
+.gct-balance-center {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text-muted);
+  z-index: 2;
+}
+
+.gct-balance-safe-zone {
+  position: absolute;
+  left: 48%;
+  width: 4%;
+  top: 0;
+  bottom: 0;
+  background: rgba(134, 239, 172, 0.25);
+}
+
+.gct-balance-indicator {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--athletic-cyan);
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px var(--athletic-cyan);
+  z-index: 3;
+}
+
+.cadence-meter-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cadence-meter-track {
+  position: relative;
+  height: 12px;
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+  background: var(--surface-card);
+}
+
+.cadence-band-seg {
+  height: 100%;
+}
+
+.cadence-meter-pointer {
+  position: absolute;
+  top: -3px;
+  width: 4px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px #000;
+  z-index: 3;
+}
+
+/* Ticks sit on the boundaries between bands, not spread evenly under them. */
+.cadence-meter-labels {
+  position: relative;
+  height: 1.2em;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+}
+
+.cadence-meter-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+/* Aerobic Decoupling & Stamina Badges */
+.science-insight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.science-insight-badge.good {
+  background: rgba(134, 239, 172, 0.15);
+  border: 1px solid var(--positive);
+  color: var(--positive);
+}
+
+.science-insight-badge.drift {
+  background: rgba(252, 211, 77, 0.15);
+  border: 1px solid var(--caution);
+  color: var(--caution);
+}
+
+/* Per-split pace progression bar. */
+.split-pace-visual-col {
+  width: 130px;
+}
+
+.split-pace-progression-bar {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 14px;
+  width: 100%;
+  background: var(--surface-raised);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.split-pace-progression-center {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  z-index: 1;
+}
+
+.split-pace-bar-fill {
+  height: 100%;
+  position: absolute;
+  border-radius: 2px;
+}
+
+.split-pace-bar-fill.faster {
+  right: 50%;
+  background: linear-gradient(90deg, var(--athletic-cyan), var(--athletic-green));
+}
+
+.split-pace-bar-fill.slower {
+  left: 50%;
+  background: linear-gradient(90deg, var(--athletic-amber), var(--athletic-orange));
+}
+
+/* Horizontal Time-in-Zone Stacked Bar */
+.intensity-stacked-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.intensity-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+.intensity-stacked-slice {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.15s ease;
+  overflow: hidden;
+}
+
+.intensity-stacked-slice:hover {
+  opacity: 0.9;
+  filter: brightness(1.1);
+}
+
+/* Crosshair Telemetry HUD for ActivityChart */
+.chart-telemetry-hud {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-telemetry-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: 0.82rem;
+}
+
+.chart-telemetry-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.chart-telemetry-value {
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+/* Responsiveness for Hero Metrics & Dynamics */
+@media (max-width: 800px) {
+  .hero-big-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .te-gauges-grid, .dynamics-cockpit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-big-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+

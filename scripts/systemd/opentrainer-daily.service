@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenTrainer daily sync
+Documentation=https://github.com/seer001/OpenTrainer-public
+# Syncing needs the network; without this the timer can fire before it is up
+# and the run fails for a reason that has nothing to do with the data.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=__PROJECT_DIR__
+Environment=OPENTRAINER_CONFIG=__CONFIG_PATH__
+ExecStart=__RUNTIME_BIN__ --config __CONFIG_PATH__ sync daily
+# The sync holds a cross-process maintenance lock; killing it mid-write would
+# leave the lock file behind, so let it finish or fail on its own terms.
+TimeoutStartSec=30min

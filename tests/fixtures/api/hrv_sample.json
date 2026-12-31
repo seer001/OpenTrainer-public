@@ -1,0 +1,10 @@
+{
+  "_fixture": "Synthetic Garmin-shaped HRV payload; contains no personal or production data.",
+  "hrvSummary": {
+    "calendarDate": "2030-01-15",
+    "weeklyAvg": 60,
+    "lastNightAvg": 62,
+    "lastNight5MinHigh": 80,
+    "status": "BALANCED"
+  }
+}

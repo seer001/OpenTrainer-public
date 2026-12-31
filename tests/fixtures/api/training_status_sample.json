@@ -1,0 +1,24 @@
+{
+  "_fixture": "Synthetic Garmin-shaped training-status payload; contains no personal or production data.",
+  "mostRecentVO2Max": {
+    "generic": {
+      "vo2MaxValue": 50.0
+    },
+    "cycling": {
+      "vo2MaxValue": 48.0
+    }
+  },
+  "mostRecentTrainingStatus": {
+    "latestTrainingStatusData": {
+      "synthetic-device": {
+        "calendarDate": "2030-01-15",
+        "trainingStatusFeedbackPhrase": "MAINTAINING",
+        "acuteTrainingLoadDTO": {
+          "dailyTrainingLoadAcute": 400,
+          "dailyTrainingLoadChronic": 380,
+          "dailyAcuteChronicWorkloadRatio": 1.05
+        }
+      }
+    }
+  }
+}
