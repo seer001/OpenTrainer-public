@@ -6,6 +6,10 @@ Chromium，維持快速回饋；nightly、tag push 與手動 release rehearsal �
 三個 engine 都使用同一個 seeded FastAPI、完整 E2E、axe critical／serious
 gate 與下述視覺契約。
 
+Chromium 與 Firefox 在 Linux runner 執行，WebKit 在 macOS runner 執行，因為
+Safari 只出現在 Apple 平台。Linux 版 WebKit 在 GitHub runner 上明顯較慢，也
+曾把磁碟用滿，原因尚未查明，因此目前不在 Linux 上驗證 WebKit。
+
 ```bash
 cd web
 npm run test:e2e
